@@ -36,6 +36,15 @@ yarn build
 
 Strapi gives you many possible deployment options for your project including [Strapi Cloud](https://cloud.strapi.io). Browse the [deployment section of the documentation](https://docs.strapi.io/dev-docs/deployment) to find the best solution for your use case.
 
+Run the back end with Node.js 22.20 or newer. Set `NODE_ENV=production` and set `PUBLIC_URL` to the external Strapi URL for each deployed environment.
+
+- `DATABASE_URL` is required in production. PostgreSQL uses verified TLS by default. Set `DATABASE_SSL_CA` to your provider's CA certificate if its trust chain requires it. Literal `\n` sequences in the PEM are accepted.
+- `CORS_ORIGINS` accepts a comma-separated list of explicit origins, for example `https://sadflower.fr,https://www.sadflower.fr`. Those two origins are the production default. Local development defaults to `http://localhost:3000,http://127.0.0.1:3000`. Add the exact front-end origin to the back-end configuration for each preview that uses it.
+- Set `PROXY=true` only when Strapi is reachable solely through a trusted reverse proxy that replaces client-supplied forwarding headers. Rate limits use the resolved client IP.
+- `AUTH_JWT_EXPIRES_IN` defaults to `1h`. `AUTH_RATE_LIMIT_INTERVAL_MS` and `AUTH_RATE_LIMIT_MAX` default to `60000` and `10`.
+
+The self-profile and SadGotchu routes use the Users & Permissions `user.me` permission. Confirm that the Authenticated role and any custom member roles have it in each environment. Deploy the Strapi and front-end changes together so the community directory and pet features switch endpoints at the same time.
+
 ## 📚 Learn more
 
 - [Resource center](https://strapi.io/resource-center) - Strapi resource center.

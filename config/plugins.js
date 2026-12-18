@@ -1,4 +1,13 @@
 module.exports = ({ env }) => ({
+  'users-permissions': {
+    config: {
+      jwt: { expiresIn: env('AUTH_JWT_EXPIRES_IN', '1h') },
+      ratelimit: {
+        interval: env.int('AUTH_RATE_LIMIT_INTERVAL_MS', 60_000),
+        max: env.int('AUTH_RATE_LIMIT_MAX', 10),
+      },
+    },
+  },
   upload: {
     config: {
       provider: 'aws-s3',
